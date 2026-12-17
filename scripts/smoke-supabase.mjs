@@ -36,6 +36,13 @@ const couple = newClient()
   check('로그인하면 읽을 수 있다', read.data?.length === 1)
   const bad = await couple.from('items').insert({ collection: 'hacks', id: 'x', data: {}, created_at: 1 })
   check('허용되지 않은 컬렉션은 거절된다', !!bad.error)
+  // Only rejected writes here: an accepted review or meal would buzz the other phone.
+  const review = await couple.from('items').insert({ collection: 'reviews', id: 'smoke_B', data: { archiveId: 'smoke', who: 'A', rating: 5 }, created_at: 1 })
+  check('다른 사람 이름의 후기 칸에는 못 쓴다', !!review.error)
+  const stars = await couple.from('items').insert({ collection: 'reviews', id: 'smoke_A', data: { archiveId: 'smoke', who: 'A', rating: 7 }, created_at: 1 })
+  check('별점은 1~5만 된다', !!stars.error)
+  const meal = await couple.from('items').insert({ collection: 'meals', id: 'smoke', data: { kind: 'home', createdBy: 'A' }, created_at: 1 })
+  check('사진 없는 식사 기록은 거절된다', !!meal.error)
   check('지울 수 있다', !(await couple.from('items').delete().eq('collection', 'notes').eq('id', 'smoke')).error)
 
   const png = new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' })

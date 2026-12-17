@@ -1,0 +1,32 @@
+/* Sits inside the paper keepsakes (ticket, receipt, postcard), so it is drawn in ink on paper. */
+.reviews { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.person { padding: 8px 10px; border-radius: 12px; background: rgba(74, 46, 53, 0.05); border: 1px solid rgba(74, 46, 53, 0.1); }
+.person.mine { border-color: color-mix(in srgb, var(--coral-dark) 45%, transparent); }
+/* Wraps on a narrow postcard (320px phones): the button drops to the right of the next line rather than out of the card. */
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-height: 1.75rem; font-size: 0.8125rem; }
+/* The two names keep the colours the comments use: mine rose, the other's rose gold. */
+.who { font-weight: 700; color: #A8714A; }
+.mine .who { color: var(--coral-dark); }
+.me { padding: 1px 6px; border-radius: 10px; background: var(--coral-dark); color: #fff; font-size: 0.6875rem; font-weight: 700; }
+.stars { margin-left: 4px; letter-spacing: 0.05em; color: var(--coral-dark); white-space: nowrap; }
+.none { margin-left: 4px; font-size: 0.75rem; opacity: 0.55; }
+.action { margin-left: auto; flex-shrink: 0; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--coral-dark); background: none; color: var(--coral-dark); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.note { margin-top: 3px; font-size: 0.8125rem; line-height: 1.5; overflow-wrap: anywhere; }
+.waiting { margin-top: 2px; font-size: 0.75rem; opacity: 0.55; }
+.average { display: flex; justify-content: flex-end; align-items: baseline; gap: 4px; margin-top: 2px; font-size: 0.75rem; }
+.average b { color: var(--coral-dark); font-size: 0.875rem; }
+.partial { opacity: 0.6; }
+
+.editor { padding: 10px; border-radius: 12px; background: #fff; border: 1px solid color-mix(in srgb, var(--coral-dark) 45%, transparent); }
+.label { margin: 8px 0 4px; font-size: 0.75rem; font-weight: 700; opacity: 0.7; }
+.editor .label:first-child { margin-top: 0; }
+.input { display: block; width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(74, 46, 53, 0.2); background: var(--paper); color: var(--ink); }
+.starRow { display: flex; gap: 4px; }
+.star { font-size: 1.625rem; line-height: 1; padding: 0 2px; background: none; border: none; color: var(--coral-dark); opacity: 0.25; }
+.star.filled { opacity: 1; }
+.error { margin-top: 6px; color: var(--coral-dark); font-size: 0.75rem; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.cancel, .save { padding: 7px 14px; border-radius: 12px; font-size: 0.8125rem; font-weight: 700; }
+.cancel { background: none; color: inherit; border: 1px solid rgba(74, 46, 53, 0.25); }
+.save { background: var(--coral-dark); color: #fff; border: 1px solid var(--coral-dark); }
+.cancel:disabled, .save:disabled { opacity: 0.6; }

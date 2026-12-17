@@ -96,6 +96,17 @@ describe('itemNotification', () => {
     expect(itemNotification('comments', { placeId: 'p1', text: '응', sender: 'A' }, names)!.body).toBe('갑이 장소 기록에 댓글을 남겼어요')
   })
 
+  it("tells the maker when the other person reviews their record, naming it", () => {
+    expect(itemNotification('reviews', { archiveId: 'r1', who: 'A', rating: 4, note: '맛있다', name: '을지로 냉면' }, names))
+      .toEqual({ to: 'B', body: "갑이 '을지로 냉면'에 후기를 남겼어요" })
+    expect(itemNotification('reviews', { archiveId: 'r1', who: 'B', rating: 4 }, names)!.body).toBe('을이 후기를 남겼어요')
+  })
+
+  it('announces a new meal photo to the other person', () => {
+    expect(itemNotification('meals', { photoUrl: 'a.jpg', kind: 'home', memo: '', date: '2026-12-18', createdBy: 'B' }, names))
+      .toEqual({ to: 'A', body: '을이 식사 사진을 올렸어요' })
+  })
+
   it('falls back to a plain line when a reaction has no usable title or kind', () => {
     expect(itemNotification('reactions', { emoji: 'heart', sender: 'A' }, names)!.body).toBe('갑이 일정에 ❤️ 반응했어요')
     expect(itemNotification('reactions', { emoji: 'heart', sender: 'A', eventTitle: '   ' }, names)!.body).toBe('갑이 일정에 ❤️ 반응했어요')

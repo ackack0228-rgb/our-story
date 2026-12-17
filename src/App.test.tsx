@@ -13,7 +13,7 @@ vi.mock('./hooks/useSession', () => ({
   }),
 }))
 vi.mock('./features/home/Home', () => ({ Home: () => <div>Home Mock</div> }))
-vi.mock('./features/map/MapScreen', () => ({ MapScreen: () => <div>Map Mock</div> }))
+vi.mock('./features/more/MealLog', () => ({ MealLog: () => <div>Meal Mock</div> }))
 vi.mock('./features/doodle/DoodleBoard', () => ({ DoodleBoard: () => <div>Doodle Mock</div> }))
 vi.mock('./features/more/Calendar', () => ({ Calendar: () => <div>Calendar Mock</div> }))
 vi.mock('./features/more/More', () => ({ More: () => <div>More Mock</div> }))
@@ -28,8 +28,8 @@ describe('App', () => {
   it('starts on the home tab and switches screens via the bottom nav', async () => {
     render(<App />)
     expect(screen.getByTestId('screen-home')).toHaveTextContent('Home Mock')
-    await userEvent.click(screen.getByRole('button', { name: /지도/ }))
-    expect(screen.getByTestId('screen-map')).toHaveTextContent('Map Mock')
+    await userEvent.click(screen.getByRole('button', { name: /식사/ }))
+    expect(screen.getByTestId('screen-meal')).toHaveTextContent('Meal Mock')
     await userEvent.click(screen.getByRole('button', { name: /낙서/ }))
     expect(screen.getByTestId('screen-doodle')).toHaveTextContent('Doodle Mock')
     await userEvent.click(screen.getByRole('button', { name: /달력/ }))
@@ -38,10 +38,10 @@ describe('App', () => {
     expect(screen.getByTestId('screen-more')).toHaveTextContent('More Mock')
   })
 
-  it('has the calendar in the bottom nav where the record list used to be', () => {
+  it('has everyday meals in the bottom nav where the map used to be', () => {
     render(<App />)
     const labels = screen.getAllByRole('button').map((b) => b.textContent).filter((t) => t !== '⚙')
-    expect(labels).toEqual(['🏠홈', '🗺지도', '🖍낙서', '📅달력', '🗂더보기'])
+    expect(labels).toEqual(['🏠홈', '🍚식사', '🖍낙서', '📅달력', '🗂더보기'])
   })
 
   it('opens the settings modal when the gear button is clicked', async () => {

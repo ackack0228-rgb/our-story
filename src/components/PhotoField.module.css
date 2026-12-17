@@ -1,0 +1,11 @@
+.drop { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 3; border: 1.5px dashed var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; font-size: 0.875rem; font-weight: 700; }
+.drop span { opacity: 0.7; }
+.drop img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dark .drop { background: var(--night); color: var(--cream); }
+.paper .drop { background: var(--paper); color: var(--ink); border-color: rgba(74, 46, 53, 0.25); }
+.below { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 0.6875rem; }
+.below span { opacity: 0.55; }
+.remove { flex-shrink: 0; padding: 4px 10px; border-radius: 12px; border: 1px solid currentColor; background: none; color: inherit; font-size: 0.75rem; font-weight: 700; opacity: 0.8; }
+.dark .below { color: var(--cream); }
+.error { margin-top: 6px; color: var(--coral); font-size: 0.75rem; }
+.paper .error { color: var(--coral-dark); }

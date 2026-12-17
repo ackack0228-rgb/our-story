@@ -1,19 +1,8 @@
 import { useCollection } from './useCollection'
 import { useSession } from './useSession'
-import { createItem, deleteItem, discardUpload, listItems, patchItem, uploadIfDataUrl } from '../lib/api'
+import { createItem, deleteItem, discardUpload, patchItem, uploadIfDataUrl } from '../lib/api'
+import { clearLinked } from '../lib/linked'
 import type { Place, NewPlaceInput } from '../lib/places'
-
-// Reactions and comments left on a deleted place. They are invisible without the place, so a
-// failure here must never surface.
-async function clearLinked(placeId: string) {
-  try {
-    const [reactions, comments] = await Promise.all([listItems<{ id: string; eventId?: string }>('reactions'), listItems<{ id: string; placeId?: string }>('comments')])
-    await Promise.all([
-      ...reactions.filter((r) => r.eventId === placeId).map((r) => deleteItem('reactions', r.id).catch(() => {})),
-      ...comments.filter((c) => c.placeId === placeId).map((c) => deleteItem('comments', c.id).catch(() => {})),
-    ])
-  } catch { /* see above */ }
-}
 
 export function usePlaces() {
   const { me } = useSession()
@@ -47,7 +36,7 @@ export function usePlaces() {
     },
     remove: async (id: string) => {
       await deleteItem('places', id)
-      void clearLinked(id)
+      void clearLinked(id, ['reactions', 'comments'])
       await refresh()
     },
   }

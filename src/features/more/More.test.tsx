@@ -16,6 +16,7 @@ vi.mock('./Archive', () => ({
   Archive: ({ draft }: { draft: { type: string; name: string } | null }) => <div>Archive Mock {draft ? `${draft.type}:${draft.name}` : 'empty'}</div>,
 }))
 vi.mock('./StampGame', () => ({ StampGame: () => <div>Game Mock</div> }))
+vi.mock('../map/MapScreen', () => ({ MapScreen: () => <div>Map Mock</div> }))
 vi.mock('./TravelVote', () => ({ TravelVote: () => <div>Vote Mock</div> }))
 vi.mock('./MonthlyRecap', () => ({
   MonthlyRecap: ({ startAt }: { startAt: { year: number; month: number } | null }) => <div>Recap Mock {startAt ? `${startAt.year}-${startAt.month}` : 'now'}</div>,
@@ -30,13 +31,20 @@ describe('More', () => {
   it('no longer holds the calendar, which has its own tab in the bottom nav', () => {
     render(<More />)
     expect(screen.queryByRole('button', { name: /달력/ })).not.toBeInTheDocument()
-    expect(screen.getAllByRole('button').map((b) => b.textContent).filter((t) => t !== 'finish-mock')).toEqual(['버킷리스트', '감정온도계', '후기', '여행투표', '돌아보기', '게임'])
+    expect(screen.getAllByRole('button').map((b) => b.textContent).filter((t) => t !== 'finish-mock')).toEqual(['버킷리스트', '감정온도계', '후기', '지도', '여행투표', '돌아보기', '게임'])
   })
 
   it('switches to the mood tracker subtab', async () => {
     render(<More />)
     await userEvent.click(screen.getByRole('button', { name: /감정온도계/ }))
     expect(screen.getByText('Mood Mock')).toBeInTheDocument()
+    expect(screen.queryByText(/Bucket Mock/)).not.toBeInTheDocument()
+  })
+
+  it('holds the map, which gave its bottom nav spot to everyday meals', async () => {
+    render(<More />)
+    await userEvent.click(screen.getByRole('button', { name: '지도' }))
+    expect(screen.getByText('Map Mock')).toBeInTheDocument()
     expect(screen.queryByText(/Bucket Mock/)).not.toBeInTheDocument()
   })
 

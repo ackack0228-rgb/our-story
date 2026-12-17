@@ -39,6 +39,12 @@ function commentText(data: Data): string {
   return `${name ? `'${name}' ` : '장소 '}기록에 댓글을 남겼어요`
 }
 
+// "'을지로 냉면'에 후기를 남겼어요" — the second person's review of a record the first one made.
+function reviewText(data: Data): string {
+  const name = typeof data.name === 'string' ? data.name.trim().slice(0, 40) : ''
+  return name ? `'${name}'에 후기를 남겼어요` : '후기를 남겼어요'
+}
+
 // collection → which field names the author, and what they did.
 const RULES: Record<string, { by: string; text: string | ((data: Data) => string) }> = {
   notes: { by: 'sender', text: '한마디를 남겼어요' },
@@ -53,6 +59,8 @@ const RULES: Record<string, { by: string; text: string | ((data: Data) => string
   reactions: { by: 'sender', text: reactionText },
   balance: { by: 'who', text: '밸런스 게임을 골랐어요' },
   comments: { by: 'sender', text: commentText },
+  reviews: { by: 'who', text: reviewText },
+  meals: { by: 'createdBy', text: '식사 사진을 올렸어요' },
 }
 
 // 이/가 by whether the last syllable has a final consonant.

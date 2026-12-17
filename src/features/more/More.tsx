@@ -3,18 +3,20 @@ import { SubTabs } from '../../components/SubTabs'
 import { BucketList } from './BucketList'
 import { MoodTracker } from './MoodTracker'
 import { Archive } from './Archive'
+import { MapScreen } from '../map/MapScreen'
 import { TravelVote } from './TravelVote'
 import { MonthlyRecap } from './MonthlyRecap'
 import { StampGame } from './StampGame'
 import type { ReviewDraft } from '../../lib/archive'
 import type { YearMonth } from '../../lib/recap'
 
-type SubTab = 'bucket' | 'mood' | 'archive' | 'vote' | 'recap' | 'game'
+type SubTab = 'bucket' | 'mood' | 'archive' | 'map' | 'vote' | 'recap' | 'game'
 
 const SUBTABS: { key: SubTab; label: string }[] = [
   { key: 'bucket', label: '버킷리스트' },
   { key: 'mood', label: '감정온도계' },
   { key: 'archive', label: '후기' },
+  { key: 'map', label: '지도' },
   { key: 'vote', label: '여행투표' },
   { key: 'recap', label: '돌아보기' },
   { key: 'game', label: '게임' },
@@ -42,6 +44,7 @@ export function More({ recapMonth = null }: { recapMonth?: YearMonth | null }) {
       {tab === 'bucket' && <BucketList onReview={startReview} />}
       {tab === 'mood' && <MoodTracker />}
       {tab === 'archive' && <Archive draft={draft} />}
+      {tab === 'map' && <MapScreen />}
       {tab === 'vote' && <TravelVote />}
       {tab === 'recap' && <MonthlyRecap startAt={recapMonth} />}
       {tab === 'game' && <StampGame />}

@@ -1,10 +1,10 @@
 import styles from './BottomNav.module.css'
 
-export type TabKey = 'home' | 'map' | 'doodle' | 'calendar' | 'more'
+export type TabKey = 'home' | 'meal' | 'doodle' | 'calendar' | 'more'
 
 const TABS: { key: TabKey; icon: string; label: string }[] = [
   { key: 'home', icon: '🏠', label: '홈' },
-  { key: 'map', icon: '🗺', label: '지도' },
+  { key: 'meal', icon: '🍚', label: '식사' },
   { key: 'doodle', icon: '🖍', label: '낙서' },
   { key: 'calendar', icon: '📅', label: '달력' },
   { key: 'more', icon: '🗂', label: '더보기' },

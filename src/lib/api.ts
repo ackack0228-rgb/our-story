@@ -1,7 +1,7 @@
 import { backend, type Row } from './supabaseBackend'
 import { resolveUrls, toStoragePath } from './signedUrls'
 
-export type CollectionName = 'places' | 'doodles' | 'notes' | 'bucket' | 'moods' | 'archive' | 'votes' | 'pokes' | 'events' | 'answers' | 'reactions' | 'balance' | 'games' | 'comments'
+export type CollectionName = 'places' | 'doodles' | 'notes' | 'bucket' | 'moods' | 'archive' | 'votes' | 'pokes' | 'events' | 'answers' | 'reactions' | 'balance' | 'games' | 'comments' | 'reviews' | 'meals'
 
 export interface Settings {
   nameA: string

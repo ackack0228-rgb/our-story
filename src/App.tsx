@@ -4,7 +4,7 @@ import { TopBar } from './components/TopBar'
 import { BottomNav, type TabKey } from './components/BottomNav'
 import { SettingsModal } from './components/SettingsModal'
 import { Home } from './features/home/Home'
-import { MapScreen } from './features/map/MapScreen'
+import { MealLog } from './features/more/MealLog'
 import { DoodleBoard } from './features/doodle/DoodleBoard'
 import { Calendar } from './features/more/Calendar'
 import { More } from './features/more/More'
@@ -31,7 +31,7 @@ function Shell() {
       <TopBar onSettings={() => setSettingsOpen(true)} />
       <main className="screen" data-testid={`screen-${tab}`}>
         {tab === 'home' && <Home onOpenRecap={openRecap} />}
-        {tab === 'map' && <MapScreen />}
+        {tab === 'meal' && <MealLog />}
         {tab === 'doodle' && <DoodleBoard />}
         {tab === 'calendar' && <Calendar />}
         {tab === 'more' && <More recapMonth={recapMonth} />}
