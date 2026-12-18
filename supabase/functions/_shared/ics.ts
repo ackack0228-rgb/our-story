@@ -33,7 +33,7 @@ const utcStamp = (ms: number) => {
 }
 
 const escapeText = (text: string) =>
-  text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n')
+  text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n')
 
 // Lines may be at most 75 bytes; longer ones continue on the next line after a space. Korean is
 // three bytes a character, so this counts bytes and never cuts inside a character.
@@ -101,7 +101,9 @@ function summary(e: Parsed, names: Names): string {
 // the feed needs no time zone table. A timed event is shown as one hour long (on its last day, for
 // a multi-day one).
 function eventLines(e: Parsed, names: Names): string[] {
-  const out = ['BEGIN:VEVENT', `UID:${e.id}@our-story`, `DTSTAMP:${utcStamp(e.stamp)}`]
+  // Row ids are free text in the database: percent-encoding keeps app ids (UUIDs) as they are and
+  // stops a crafted id from starting new lines in the feed.
+  const out = ['BEGIN:VEVENT', `UID:${encodeURIComponent(e.id)}@our-story`, `DTSTAMP:${utcStamp(e.stamp)}`]
   if (e.minutes === null) {
     out.push(`DTSTART;VALUE=DATE:${utcDate(e.dayStart)}`, `DTEND;VALUE=DATE:${utcDate(e.lastDay + 24 * HOUR_MS)}`)
   } else {

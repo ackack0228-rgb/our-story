@@ -65,6 +65,19 @@ describe('buildCalendar', () => {
     expect(ev).toContain('DESCRIPTION:첫 줄\\n둘째 줄')
   })
 
+  it('cannot be made to start a new line by a lone carriage return or a crafted id', () => {
+    const ics = buildCalendar([
+      row('x\r\nBEGIN:VALARM', { title: '밥\r먹기', date: '2026-10-12', owner: 'A', note: '첫 줄\r둘째 줄\r\nURL:https://evil.example' }),
+    ], { nameA: '갑\rX-INJECT:1', nameB: '을' })
+    const ev = eventLines(ics)
+    expect(ev).toContain('UID:x%0D%0ABEGIN%3AVALARM@our-story')
+    expect(ev).toContain('SUMMARY:갑\\nX-INJECT:1 · 밥\\n먹기')
+    expect(ev).toContain('DESCRIPTION:첫 줄\\n둘째 줄\\nURL:https://evil.example')
+    // Every physical line is one of ours or a fold continuation; no bare CR anywhere.
+    expect(ics.replace(/\r\n/g, '')).not.toContain('\r')
+    expect(lines(ics).filter((l) => /^(BEGIN:VALARM|URL:|X-INJECT)/.test(l))).toEqual([])
+  })
+
   it('folds long lines at 75 bytes without splitting a character', () => {
     const title = '가'.repeat(40)
     const ics = buildCalendar([row('e1', { title, date: '2026-10-12', owner: 'B' })], names)

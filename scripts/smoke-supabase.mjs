@@ -21,6 +21,11 @@ const anon = newClient()
   check('비로그인은 private_content를 못 읽는다', !!letter.error || letter.data.length === 0)
   const signed = await anon.storage.from('uploads').createSignedUrl('smoke.png', 60)
   check('비로그인은 사진 주소를 못 만든다', !!signed.error)
+  // The data rules also check the account, but nobody should be able to make one in the first place.
+  const signup = await newClient().auth.signUp({ email: `smoke-${Date.now()}@example.com`, password: 'smoke-signup-password-1' })
+  check('새 계정 가입은 막혀 있다', !!signup.error && !signup.data.session, signup.error?.message ?? 'signed up')
+  const anonymous = await newClient().auth.signInAnonymously()
+  check('익명 로그인은 막혀 있다', !!anonymous.error, 'anonymous session')
 }
 
 const couple = newClient()
