@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { useMeals } from '../../hooks/useMeals'
 import { useReactions } from '../../hooks/useReactions'
 import { useComments } from '../../hooks/useComments'
@@ -7,7 +7,7 @@ import { Segmented } from '../../components/Segmented'
 import { ConfirmDelete } from '../../components/ConfirmDelete'
 import { PlaceSocial } from '../record/PlaceSocial'
 import { PhotoField } from '../../components/PhotoField'
-import { MEAL_KINDS, MEAL_MEMO_MAX, mealKindLabel, mealTitle, sortMeals, type Meal, type MealInput, type MealKind } from '../../lib/meals'
+import { MEAL_KINDS, MEAL_MEMO_MAX, mealDayLabel, mealKindLabel, mealTitle, sortMeals, type Meal, type MealInput, type MealKind } from '../../lib/meals'
 import { todayLocalISODate } from '../../lib/date'
 import styles from './MealLog.module.css'
 
@@ -30,6 +30,7 @@ export function MealLog() {
   const [error, setError] = useState<string | null>(null)
 
   const shown = sortMeals(items).filter((m) => filter === 'all' || m.kind === filter)
+  const today = todayLocalISODate()
 
   async function handleRemove(meal: Meal) {
     setDeleting(true)
@@ -71,12 +72,17 @@ export function MealLog() {
         </div>
       )}
 
-      {shown.map((meal) => {
+      {shown.map((meal, i) => {
         const mine = meal.createdBy === me
+        // Sorted newest day first, so a new day starts wherever the date changes.
+        const heading = (i === 0 || shown[i - 1].date !== meal.date) && (
+          <h3 className={styles.day}>{mealDayLabel(meal.date, today)}</h3>
+        )
         if (mine && editingId === meal.id) {
           return (
+            <Fragment key={meal.id}>
+            {heading}
             <MealForm
-              key={meal.id}
               meal={meal}
               initialKind={meal.kind}
               onCancel={() => setEditingId(null)}
@@ -85,17 +91,19 @@ export function MealLog() {
                 setEditingId(null)
               }}
             />
+            </Fragment>
           )
         }
         return (
-          <article key={meal.id} className={`${styles.card} ${mine ? styles.mine : ''}`}>
+          <Fragment key={meal.id}>
+          {heading}
+          <article className={`${styles.card} ${mine ? styles.mine : ''}`}>
             <div className={styles.frame}>
               <img className={styles.photo} src={meal.photoUrl} alt={mealTitle(meal)} loading="lazy" />
             </div>
             <div className={styles.meta}>
               <span className={styles.kind}>{mealKindLabel(meal.kind)}</span>
               <span className={styles.author}>{meal.createdBy === 'A' ? settings.nameA : settings.nameB}</span>
-              <span className={styles.date} aria-label={meal.date}>{Number(meal.date.slice(5, 7))}.{Number(meal.date.slice(8, 10))}</span>
               {mine && (
                 <span className={styles.actions}>
                   <button className={styles.edit} onClick={() => { setConfirmId(null); setEditingId(meal.id) }}>수정</button>
@@ -116,6 +124,7 @@ export function MealLog() {
               onDeleteComment={comments.remove}
             />
           </article>
+          </Fragment>
         )
       })}
     </div>

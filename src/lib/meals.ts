@@ -1,6 +1,7 @@
 // 일상 식사: everyday meal photos with a one-line memo. Not a 후기 — no stars, no restaurant needed.
 import type { Who } from '../../supabase/functions/_shared/rules'
 import { ISO_DATE } from './isoDate'
+import { WEEKDAYS } from './events'
 
 export type MealKind = 'home' | 'out' | 'snack'
 
@@ -45,6 +46,18 @@ export function mealKindLabel(kind: MealKind): string {
 /** Newest day first; within a day, the latest upload first. */
 export function sortMeals(meals: Meal[]): Meal[] {
   return [...meals].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt)
+}
+
+/** The heading over one day's meals: '오늘', '어제', else '12월 20일 토요일' (with the year when it is not this year's). */
+export function mealDayLabel(date: string, today: string): string {
+  const [y, m, d] = date.split('-').map(Number)
+  const [ty, tm, td] = today.split('-').map(Number)
+  const day = new Date(y, m - 1, d)
+  const daysAgo = Math.round((new Date(ty, tm - 1, td).getTime() - day.getTime()) / 86_400_000)
+  if (daysAgo === 0) return '오늘'
+  if (daysAgo === 1) return '어제'
+  const label = `${m}월 ${d}일 ${WEEKDAYS[day.getDay()]}요일`
+  return y === ty ? label : `${y}년 ${label}`
 }
 
 /** What a meal is called in comment and reaction notifications: its memo, or else its kind. */

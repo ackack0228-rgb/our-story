@@ -23,7 +23,7 @@
 .cat { flex-shrink: 0; font-size: 0.6875rem; font-weight: 700; padding: 4px 9px; border-radius: 10px; background: var(--night-softer); }
 .mapLink { flex-shrink: 0; font-size: 0.6875rem; font-weight: 700; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--coral); color: var(--coral); text-decoration: none; white-space: nowrap; }
 .doneBtn { flex-shrink: 0; margin-left: auto; padding: 7px 16px; border-radius: 12px; border: 1px solid var(--coral); background: var(--coral); color: #241618; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
-.empty { text-align: center; opacity: 0.6; font-size: 0.8125rem; padding: 28px 12px; border: 1px dashed var(--line); border-radius: 18px; }
+.empty { text-align: center; opacity: 0.6; font-size: 0.8125rem; padding: 24px 12px; }
 .error { color: var(--coral); font-size: 0.8125rem; margin: -6px 0 12px; }
 /* Changing an item: the card opens into the same inputs as the add sheet. */
 .editBtn { flex-shrink: 0; margin-left: auto; padding: 7px 10px; border-radius: 12px; border: 1px solid var(--line); background: none; color: var(--cream); font-size: 0.75rem; font-weight: 700; white-space: nowrap; opacity: 0.8; }

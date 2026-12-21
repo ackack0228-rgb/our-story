@@ -87,11 +87,14 @@ export function Calendar() {
       </div>
       </div>
 
-      <div className={styles.dayTitle}>{monthOf(selected).month}월 {dayOf(selected)}일</div>
+      <div className={styles.dayTitle}>
+        {monthOf(selected).month}월 {dayOf(selected)}일 {WEEKDAYS[new Date(`${selected}T00:00:00`).getDay()]}요일
+        {selected === today && <span className={styles.todayTag}>오늘</span>}
+      </div>
       {dayEvents.length === 0 && <div className={styles.empty}>이 날은 일정이 없어요</div>}
       {reactError && <div className={styles.error}>{reactError}</div>}
       {dayEvents.map((e) => (
-        <div key={e.id} className={styles.eventWrap}>
+        <div key={e.id} className={`${styles.eventWrap} ${CHIP[e.owner]}`}>
           <button data-testid="event-row" className={styles.event} onClick={() => setForm({ event: e })}>
             <span className={styles.time}>{eventTime(e) || '하루 종일'}</span>
             <span className={styles.body}>

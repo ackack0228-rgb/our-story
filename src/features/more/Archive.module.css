@@ -25,12 +25,13 @@
 .paper { --cream: var(--ink); --line: rgba(74, 46, 53, 0.16); --night: #fff; --night-soft: var(--paper); --night-softer: var(--paper-dark); --gold: #A8714A; }
 .name { font-family: var(--serif); font-weight: 700; font-size: 1.125rem; overflow-wrap: anywhere; }
 .date { font-size: 0.6875rem; color: #6B4A52; }
-.del { background: none; border: none; color: var(--ink); opacity: 0.4; font-size: 0.875rem; padding: 2px 4px; }
+/* ✕ sits in the card's top-right corner instead of on a row of its own. */
+.del { position: absolute; top: 6px; right: 6px; z-index: 1; width: 1.75rem; height: 1.75rem; display: flex; align-items: center; justify-content: center; background: none; border: none; border-radius: 50%; color: var(--ink); opacity: 0.4; font-size: 0.875rem; padding: 0; }
 
 /* 영화: a cinema ticket. The stub's two notches are punched out with a mask. */
 .ticket {
   --stub: 3.25rem;
-  display: flex; background: #F4E1E3; color: var(--ink); border-radius: 8px;
+  position: relative; display: flex; background: #F4E1E3; color: var(--ink); border-radius: 8px;
   -webkit-mask: radial-gradient(circle 9px at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat,
     radial-gradient(circle 9px at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
   mask: radial-gradient(circle 9px at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat,
@@ -40,20 +41,20 @@
 /* Korean reads upright when stacked, unlike Latin text turned on its side. */
 .stub span { writing-mode: vertical-rl; text-orientation: upright; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.3em; color: var(--coral-dark); }
 .ticketBody { flex: 1; min-width: 0; padding: 14px 16px 10px; }
-.foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.ticketBody .name, .postBody .name { padding-right: 1.5rem; }
+.ticketBody .date { margin-top: 2px; }
 
 /* 맛집: a till receipt, torn along the bottom. */
 .receipt {
-  background: #fff; color: var(--ink); padding: 16px 18px 20px;
+  position: relative; background: #fff; color: var(--ink); padding: 16px 18px 20px;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 96.875% 100%, 93.75% calc(100% - 8px), 90.625% 100%, 87.5% calc(100% - 8px), 84.375% 100%, 81.25% calc(100% - 8px), 78.125% 100%, 75% calc(100% - 8px), 71.875% 100%, 68.75% calc(100% - 8px), 65.625% 100%, 62.5% calc(100% - 8px), 59.375% 100%, 56.25% calc(100% - 8px), 53.125% 100%, 50% calc(100% - 8px), 46.875% 100%, 43.75% calc(100% - 8px), 40.625% 100%, 37.5% calc(100% - 8px), 34.375% 100%, 31.25% calc(100% - 8px), 28.125% 100%, 25% calc(100% - 8px), 21.875% 100%, 18.75% calc(100% - 8px), 15.625% 100%, 12.5% calc(100% - 8px), 9.375% 100%, 6.25% calc(100% - 8px), 3.125% 100%, 0 calc(100% - 8px));
 }
-.receiptName { text-align: center; font-family: var(--serif); font-weight: 700; font-size: 1.125rem; overflow-wrap: anywhere; }
+.receiptName { text-align: center; padding: 0 1.5rem; font-family: var(--serif); font-weight: 700; font-size: 1.125rem; overflow-wrap: anywhere; }
 .receiptMeta { text-align: center; font-size: 0.6875rem; color: #6B4A52; margin-top: 2px; }
 .rule { border-top: 1px dashed rgba(74, 46, 53, 0.3); margin: 10px 0; }
-.receiptFoot { display: flex; justify-content: flex-end; margin-top: -4px; }
 
 /* 여행지: a postcard with a stamp and a postmark for the date. */
-.postcard { display: flex; gap: 22px; align-items: flex-start; margin: 12px 0; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 14px 16px 10px; box-shadow: 0 8px 18px rgba(20, 10, 28, 0.35); }
+.postcard { position: relative; display: flex; gap: 22px; align-items: flex-start; margin: 12px 0; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 14px 16px 10px; box-shadow: 0 8px 18px rgba(20, 10, 28, 0.35); }
 .stampWrap { position: relative; flex-shrink: 0; }
 .stamp {
   display: block; width: 64px; height: 64px; padding: 4px; background: #fff;
@@ -69,7 +70,6 @@
 }
 .postmark b { font-size: 0.75rem; }
 .postBody { flex: 1; min-width: 0; }
-.postFoot { display: flex; justify-content: flex-end; margin-top: 4px; }
 
-.empty { text-align: center; opacity: 0.6; font-size: 0.8125rem; padding: 28px 12px; border: 1px dashed var(--line); border-radius: 18px; }
+.empty { text-align: center; opacity: 0.6; font-size: 0.8125rem; padding: 24px 12px; }
 .error { color: var(--coral); font-size: 0.8125rem; margin: -8px 0 12px; }

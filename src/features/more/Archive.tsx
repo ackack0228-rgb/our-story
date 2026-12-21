@@ -125,13 +125,11 @@ export function Archive({ draft }: Props) {
           <div className={`${styles.ticket} ${styles.paper}`}>
             <div className={styles.stub} aria-hidden="true"><span>영화</span></div>
             <div className={styles.ticketBody}>
+              {del}
               <div className={styles.name}>{item.name}</div>
+              <div className={styles.date}>{item.date.replace(/-/g, '.')}</div>
               {picture}
               {people}
-              <div className={styles.foot}>
-                <span className={styles.date}>{item.date.replace(/-/g, '.')}</span>
-                {del}
-              </div>
               {confirm}
               {social}
             </div>
@@ -144,13 +142,12 @@ export function Archive({ draft }: Props) {
       return (
         <div key={item.id} id={`review-${item.id}`} className={styles.shadow}>
           <div className={`${styles.receipt} ${styles.paper}`}>
+            {del}
             <div className={styles.receiptName}>{item.name}</div>
             <div className={styles.receiptMeta}>{item.date} · 맛집</div>
             {picture}
             <div className={styles.rule} />
             {people}
-            <div className={styles.rule} />
-            <div className={styles.receiptFoot}>{del}</div>
             {confirm}
             {social}
           </div>
@@ -175,11 +172,11 @@ export function Archive({ draft }: Props) {
             <b aria-hidden="true">{day}</b>
           </span>
         </div>
+        {del}
         <div className={styles.postBody}>
           <div className={styles.name}>{item.name}</div>
           {picture}
           {people}
-          <div className={styles.postFoot}>{del}</div>
           {confirm}
           {social}
         </div>

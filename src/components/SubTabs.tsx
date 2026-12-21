@@ -5,7 +5,7 @@ interface Props<K extends string> {
   tabs: { key: K; label: string }[]
   active: K
   onChange: (key: K) => void
-  /** 'grid': three to a row, every tab in sight (더보기 has six). Default: one row that scrolls sideways. */
+  /** 'grid': four to a row, every tab in sight (더보기 has seven). Default: one row that scrolls sideways. */
   layout?: 'row' | 'grid'
 }
 

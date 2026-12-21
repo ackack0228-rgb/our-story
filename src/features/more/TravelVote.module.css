@@ -35,5 +35,5 @@
   font-family: var(--serif); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; color: #A8714A;
 }
 .confirmBox { background: var(--paper); color: var(--ink); border-radius: 10px; padding: 0 14px 12px; margin-top: 4px; }
-.empty { text-align: center; opacity: 0.6; font-size: 0.8125rem; padding: 28px 12px; border: 1px dashed var(--line); border-radius: 18px; }
+.empty { text-align: center; opacity: 0.6; font-size: 0.8125rem; padding: 24px 12px; }
 .error { color: var(--coral); font-size: 0.8125rem; margin: -6px 0 12px; }
