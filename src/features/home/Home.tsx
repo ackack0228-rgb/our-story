@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { useSession } from '../../hooks/useSession'
 import { useAnswers } from '../../hooks/useAnswers'
-import { computeDday, nextMilestone, todayLocalISODate } from '../../lib/date'
+import { computeDday, milestoneProgress, nextMilestone, todayLocalISODate } from '../../lib/date'
 import { cardStatus, questionFor } from '../../lib/answers'
 import { recapToAnnounce, type YearMonth } from '../../lib/recap'
 import { PokeButton } from './PokeButton'
 import { OnThisDay } from './OnThisDay'
-import { UpcomingEvents } from './UpcomingEvents'
 import { RecapNotice } from './RecapNotice'
 import { BalanceGame } from './BalanceGame'
 import { QuestionChat } from './QuestionChat'
@@ -24,19 +23,21 @@ export function Home({ onOpenRecap }: { onOpenRecap?: (month: YearMonth) => void
   const lastMonth = recapToAnnounce(today)
 
   return (
-    <div>
-      <div className={styles.stampCard}>
-        <div className={styles.label}>TOGETHER SINCE</div>
+    <div className={styles.tiles}>
+      <div className={styles.hero}>
+        <div className={styles.label}>TOGETHER SINCE{room.startDate ? ` ${room.startDate.replace(/-/g, '.')}` : ''}</div>
         <div className={styles.ddayNum}>{diff !== null ? `D+${diff}` : 'D+?'}</div>
-        <div className={styles.sub}>
-          {room.startDate ? `${room.startDate} 부터` : '⚙ 눌러서 만난 날짜를 설정해주세요'}
-        </div>
-        {diff !== null && milestone !== null && (
-          <div className={styles.milestone}>
-            {diff === milestone
-              ? `🎉 오늘이 D+${milestone}!`
-              : `다음 기념일 D+${milestone} 까지 ${milestone - diff}일 남았어요`}
-          </div>
+        {diff !== null && milestone !== null ? (
+          <>
+            <div className={styles.milestone}>
+              {diff === milestone
+                ? <span>🎉 오늘이 D+{milestone}!</span>
+                : <><span>다음 기념일 D+{milestone}</span><b>{milestone - diff}일 남음</b></>}
+            </div>
+            <div className={styles.bar}><i style={{ width: `${milestoneProgress(diff) * 100}%` }} /></div>
+          </>
+        ) : (
+          <div className={styles.milestone}>⚙ 눌러서 만난 날짜를 설정해주세요</div>
         )}
       </div>
 
@@ -44,18 +45,21 @@ export function Home({ onOpenRecap }: { onOpenRecap?: (month: YearMonth) => void
 
       {lastMonth && onOpenRecap && <RecapNotice month={lastMonth} onOpen={() => onOpenRecap(lastMonth)} />}
 
-      <UpcomingEvents />
-
       <OnThisDay />
 
-      <div className={styles.sectionTitle}>💭 오늘의 질문</div>
       <button type="button" className={styles.questionCard} onClick={() => setChatOpen(true)}>
-        <div className={styles.qText}>&quot;{questionFor(answers.items, today)}&quot;</div>
-        <div className={styles.qStatus}>{cardStatus(answers.items, today, me, partnerName)}</div>
+        <span className={styles.tag}>💭 오늘의 질문</span>
+        <span className={styles.qText}>&quot;{questionFor(answers.items, today)}&quot;</span>
+        <span className={styles.qFoot}>
+          <span className={styles.qStatus}>{cardStatus(answers.items, today, me, partnerName)}</span>
+          <span className={styles.go} aria-hidden="true">→</span>
+        </span>
       </button>
 
-      <div className={styles.sectionTitle}>⚖️ 오늘의 밸런스 게임</div>
-      <BalanceGame />
+      <section className={styles.balance}>
+        <div className={styles.tag}>⚖️ 오늘의 밸런스 게임</div>
+        <BalanceGame />
+      </section>
 
       {chatOpen && (
         <QuestionChat answers={answers.items} error={answers.error} onSend={answers.send} onClose={() => setChatOpen(false)} />

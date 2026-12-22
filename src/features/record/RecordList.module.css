@@ -2,7 +2,7 @@
    swapped inside the card, so the reactions and comments under it (PlaceSocial) follow without their own copy. */
 .card {
   --cream: var(--ink); --line: rgba(74, 46, 53, 0.16); --night: #fff; --night-soft: var(--paper); --night-softer: var(--paper-dark); --gold: #A8714A;
-  color: var(--ink); background: var(--paper); border-radius: 6px; padding: 12px; margin-bottom: 12px; box-shadow: 0 6px 16px rgba(20, 10, 28, 0.3);
+  color: var(--ink); background: var(--paper); border-radius: 6px; padding: 12px; margin-bottom: 12px; box-shadow: var(--shadow-paper);
 }
 /* The part that opens the record for editing; reactions and comments sit below it. */
 .main { display: flex; gap: 22px; width: 100%; padding: 0; text-align: left; color: inherit; background: none; border: none; font-family: inherit; }

@@ -41,8 +41,3 @@ export function reactionsFor(reactions: Reaction[], eventId: string): ReactionGr
     who: (['A', 'B'] as Who[]).filter((who) => mine.some((r) => r.emoji === key && r.sender === who)),
   }))
 }
-
-// The emojis an event has received, for places that only show them: '❤️💪'.
-export function reactionSummary(reactions: Reaction[], eventId: string): string {
-  return reactionsFor(reactions, eventId).filter((g) => g.who.length > 0).map((g) => g.emoji).join('')
-}

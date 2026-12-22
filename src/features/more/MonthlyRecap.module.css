@@ -3,7 +3,7 @@
 .nav:disabled { opacity: 0.3; }
 .title { font-family: var(--serif); font-size: 1.125rem; font-weight: 700; }
 /* One sheet of paper for the month, like a postcard written at the end of it. */
-.card { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 26px 18px 20px; text-align: center; box-shadow: 0 10px 24px rgba(20, 10, 28, 0.35); }
+.card { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 26px 18px 20px; text-align: center; box-shadow: var(--shadow-paper); }
 .heading { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1.2; margin-top: 6px; }
 .sub { font-size: 0.8125rem; opacity: 0.7; margin-top: 4px; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }

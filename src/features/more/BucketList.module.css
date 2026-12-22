@@ -36,7 +36,7 @@
 /* What is already done, folded away under the list. Finished things are kept on paper, like the 후기 cards. */
 .finished { margin-top: 18px; }
 .finishedToggle { display: block; width: 100%; padding: 10px; background: none; border: 1px dashed var(--line); border-radius: 12px; color: var(--cream); font-size: 0.8125rem; font-weight: 700; opacity: 0.8; }
-.doneCard { position: relative; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 12px 14px 10px; margin-top: 10px; box-shadow: 0 6px 16px rgba(20, 10, 28, 0.3); }
+.doneCard { position: relative; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 12px 14px 10px; margin-top: 10px; box-shadow: var(--shadow-paper); }
 .doneTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .doneName { font-family: var(--serif); font-weight: 700; font-size: 1rem; overflow-wrap: anywhere; }
 .stamp { flex-shrink: 0; transform: rotate(-8deg); font-family: var(--serif); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; color: var(--coral-dark); border: 1.5px solid var(--coral-dark); border-radius: 6px; padding: 1px 7px 2px; }
@@ -49,7 +49,7 @@
 .stampIn {
   position: absolute; left: 50%; top: 50%; z-index: 1;
   font-family: var(--serif); font-size: 1.375rem; font-weight: 700; letter-spacing: 0.16em; color: var(--coral);
-  border: 2.5px solid var(--coral); border-radius: 10px; padding: 3px 16px 5px; background: rgba(43, 30, 63, 0.88);
+  border: 2.5px solid var(--coral); border-radius: 10px; padding: 3px 16px 5px; background: rgba(255, 255, 255, 0.92);
   animation: stampIn 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
 @keyframes stampIn {

@@ -32,11 +32,19 @@ export function PokeButton() {
   }
 
   const otherName = me === 'A' ? settings.nameB : settings.nameA
+  const sent = state === 'cooldown'
 
   return (
-    <>
-      <button className={styles.btn} disabled={state !== 'idle'} onClick={onTap}>
-        {state === 'cooldown' ? '전했어요 💗' : '💗 보고 싶어'}
+    <div className={styles.tile}>
+      <button className={styles.btn} disabled={state !== 'idle'} onClick={onTap} aria-label={sent ? '전했어요 💗' : '💗 보고 싶어'}>
+        <span className={styles.label}>MISS YOU</span>
+        <span className={styles.row}>
+          <span>
+            <span className={styles.title}>{sent ? '전했어요' : '보고 싶어'}</span>
+            <span className={styles.sub}>{sent ? `${otherName}에게 닿았어요` : `눌러서 ${otherName}에게 마음 전하기`}</span>
+          </span>
+          <span className={`${styles.icon} ${sent ? '' : styles.beat}`}>{sent ? '💌' : '💗'}</span>
+        </span>
       </button>
       {failed && <div className={styles.error}>전하지 못했어요. 다시 눌러주세요.</div>}
       {received && (
@@ -46,6 +54,6 @@ export function PokeButton() {
           {`${otherName}${subjectParticle(otherName)} 보고 싶대요 💗 · ${formatAgo(Date.now() - received.createdAt)}`}
         </div>
       )}
-    </>
+    </div>
   )
 }

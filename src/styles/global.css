@@ -1,34 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500&family=Gowun+Batang:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Gowun+Batang:wght@400;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 
-/* "Sunset rose" palette (2026-09-28). Token names are kept from the original navy/coral theme
-   so components didn't need renaming: --night = deep plum, --coral = rose, --gold = rose gold. */
+/* "Bento pastel" palette (2026-12-22): a light page with white tiles, rose and lavender accents.
+   Token names are kept from the dark themes before it so components didn't need renaming:
+   --night* = surfaces (well / card / raised), --cream = text on them, --coral = rose, --gold = lavender. */
 :root {
-  --night: #2B1E3F;
-  --night-soft: #3A2750;
-  --night-softer: #4E3363;
-  --dusk: #5A2F4E;
+  --night: #F5F0EC;
+  --night-soft: #FFFFFF;
+  --night-softer: #F3ECE8;
   --paper: #FBF3EC;
   --paper-dark: #F0DCCD;
-  --coral: #E8959C;
-  --coral-dark: #C4707E;
-  --gold: #D9A87E;
+  --coral: #EE6F8A;
+  --coral-dark: #D14B68;
+  --gold: #7D67C9;
   --ink: #4A2E35;
-  --cream: #FBF1EA;
-  --line: rgba(251, 241, 234, 0.14);
+  --cream: #2E2230;
+  --line: rgba(46, 34, 48, 0.09);
+  /* Kept things on paper (postcards, tickets, receipts) lift off the light page. */
+  --shadow-paper: 0 8px 20px rgba(74, 46, 53, 0.13);
+  /* The home tiles. */
+  --shadow-tile: 0 1px 2px rgba(46, 34, 48, 0.04), 0 8px 24px rgba(46, 34, 48, 0.06);
   --app-max-width: 460px;
   /* Korean headings and sentences: one serif for letters and digits alike (Fraunces digits next to Hangul looked pasted in). */
   --serif: 'Gowun Batang', serif;
   /* Only where a number stands alone as the picture — the D-day stamp. */
   --display: 'Fraunces', 'Gowun Batang', serif;
-  /* The page colour right behind the cards near the top, for cut-outs that must match it. */
-  --backdrop: #2D1F40;
+  /* The page colour, for cut-outs that must match it. */
+  --backdrop: #F5F0EC;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background: radial-gradient(circle at 20% 0%, var(--night-soft) 0%, var(--night) 55%);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--backdrop);
   color: var(--cream);
   min-height: 100vh;
   min-height: 100dvh;
@@ -51,9 +56,9 @@ button, input, textarea, select { font-size: 0.8125rem; font-family: inherit; }
    min-height keeps an empty one from collapsing. */
 input[type='date'], input[type='time'] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; min-height: 2.75em; line-height: 1.25; text-align: left; }
 input[type='date']::-webkit-date-and-time-value, input[type='time']::-webkit-date-and-time-value { text-align: left; margin: 0; }
-input[type='range'] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: var(--night-softer); outline-offset: 6px; }
-input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--coral); border: 3px solid var(--cream); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
-input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--coral); border: 3px solid var(--cream); }
+input[type='range'] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: rgba(46, 34, 48, 0.12); outline-offset: 6px; }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--coral); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(46, 34, 48, 0.25); }
+input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--coral); border: 3px solid #fff; }
 ::placeholder { color: inherit; opacity: 0.45; }
 button { cursor: pointer; touch-action: manipulation; transition: transform 0.08s ease, opacity 0.15s ease; }
 button:active:not(:disabled) { transform: scale(0.97); }
@@ -68,15 +73,17 @@ button:disabled { cursor: default; }
   max-width: var(--app-max-width);
   min-height: 100vh;
   min-height: 100dvh;
-  /* Plum at the top deepening into a dusky wine glow — dark enough for cream text throughout. */
-  background: linear-gradient(180deg, var(--night) 0%, #33203F 55%, var(--dusk) 100%);
+  background: var(--backdrop);
   display: flex;
   flex-direction: column;
   position: relative;
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 60px rgba(46, 34, 48, 0.08);
   overflow-x: hidden;
 }
-.screen { flex: 1; padding: 4px 20px 100px; }
+/* The bottom room clears the floating tab bar. */
+.screen { flex: 1; padding: 4px 18px calc(108px + env(safe-area-inset-bottom)); }
+/* Text only screen readers get, e.g. the names of the icon-only tabs. */
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ---- Responsive ----
    Phone (<600px): edge-to-edge, fits the viewport exactly (dvh tracks the mobile address bar).
@@ -91,5 +98,5 @@ button:disabled { cursor: default; }
 @media (min-width: 900px) {
   :root { --app-max-width: 960px; }
   html { font-size: 20px; }
-  .screen { padding: 8px 40px 120px; }
+  .screen { padding: 8px 40px calc(128px + env(safe-area-inset-bottom)); }
 }

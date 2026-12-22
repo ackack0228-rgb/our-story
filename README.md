@@ -6,7 +6,7 @@
 
 ## 기능
 
-- **홈** — D-day 우표 카드, 💗 보고 싶어 버튼, 다가오는 일정, N년 전 오늘,
+- **홈** — D-day 타일(다음 기념일까지 막대), 💗 보고 싶어 타일, N년 전 오늘,
   오늘의 질문(365개)과 답 채팅(내가 답해야 상대 답이 보임), 오늘의 밸런스 게임
 - **식사** — 집밥·외식·간식 사진과 한 줄 메모, 반응·댓글 (올린 사람만 수정·삭제)
 - **낙서·한마디** — 캔버스 그림(펜·지우개)과 짧은 글
@@ -51,7 +51,7 @@ server/       옛 버전(노트북 Express + SQLite 서버) — 참고용, 지�
 npm install          # Node 24 이상
 cp .env.example .env # 내 Supabase 프로젝트 값으로 채우기 (.env는 커밋하지 않기)
 npm run dev
-npm test             # Vitest, 580여 개
+npm test             # Vitest, 620여 개
 ```
 
 Supabase 준비: `supabase/migrations/`의 SQL을 순서대로 적용하고,

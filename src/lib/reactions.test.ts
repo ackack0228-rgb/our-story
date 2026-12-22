@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { REACTION_KEYS, isReaction, reactionId, reactionSummary, reactionsFor, type Reaction } from './reactions'
+import { REACTION_KEYS, isReaction, reactionId, reactionsFor, type Reaction } from './reactions'
 
 function r(over: Partial<Reaction>): Reaction {
   return { id: 'r', eventId: 'e1', emoji: 'heart', sender: 'A', eventTitle: '약속', createdAt: 1, ...over }
@@ -42,14 +42,5 @@ describe('reactionsFor', () => {
   })
   it('counts a person once even if a duplicate row slipped in', () => {
     expect(reactionsFor([r({ id: '1' }), r({ id: '2' })], 'e1')[0].who).toEqual(['A'])
-  })
-})
-
-describe('reactionSummary', () => {
-  it('is the emojis that anyone pressed, in order', () => {
-    expect(reactionSummary([r({ emoji: 'cheer' }), r({ id: '2', emoji: 'heart', sender: 'B' })], 'e1')).toBe('❤️💪')
-  })
-  it('is empty when the event has none', () => {
-    expect(reactionSummary([r({ eventId: 'other' })], 'e1')).toBe('')
   })
 })

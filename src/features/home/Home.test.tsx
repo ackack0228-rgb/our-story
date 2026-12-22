@@ -10,7 +10,6 @@ vi.mock('../../hooks/useSession', () => ({
 vi.mock('../../lib/questions', () => ({ pickTodayQuestion: () => '테스트 질문' }))
 vi.mock('./PokeButton', () => ({ PokeButton: () => <button>poke-mock</button> }))
 vi.mock('./OnThisDay', () => ({ OnThisDay: () => <div>memory-mock</div> }))
-vi.mock('./UpcomingEvents', () => ({ UpcomingEvents: () => <div>upcoming-mock</div> }))
 vi.mock('./BalanceGame', () => ({ BalanceGame: () => <div>balance-mock</div> }))
 vi.mock('../../hooks/useAnswers', () => ({ useAnswers: vi.fn() }))
 vi.mock('../../lib/date', async (original) => ({
@@ -57,15 +56,6 @@ describe('Home', () => {
   it('renders the poke button', () => {
     render(<Home />)
     expect(screen.getByRole('button', { name: 'poke-mock' })).toBeInTheDocument()
-  })
-
-  it('shows upcoming events below the poke button and above the memories', () => {
-    render(<Home />)
-    const upcoming = screen.getByText('upcoming-mock')
-    const poke = screen.getByRole('button', { name: 'poke-mock' })
-    const memory = screen.getByText('memory-mock')
-    expect(poke.compareDocumentPosition(upcoming) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(upcoming.compareDocumentPosition(memory) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('renders the on-this-day memories', () => {

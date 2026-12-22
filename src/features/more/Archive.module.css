@@ -19,7 +19,7 @@
 .addBtn:disabled { opacity: 0.6; }
 
 /* Shared by the three keepsakes */
-.shadow { margin: 12px 0; filter: drop-shadow(0 8px 14px rgba(20, 10, 28, 0.35)); }
+.shadow { margin: 12px 0; filter: drop-shadow(0 8px 14px rgba(74, 46, 53, 0.16)); }
 /* The dark-theme tokens swapped for paper, so the reactions and comments inside (PlaceSocial) follow
    the card without a copy of their own — the same swap as the place records. */
 .paper { --cream: var(--ink); --line: rgba(74, 46, 53, 0.16); --night: #fff; --night-soft: var(--paper); --night-softer: var(--paper-dark); --gold: #A8714A; }
@@ -54,7 +54,7 @@
 .rule { border-top: 1px dashed rgba(74, 46, 53, 0.3); margin: 10px 0; }
 
 /* 여행지: a postcard with a stamp and a postmark for the date. */
-.postcard { position: relative; display: flex; gap: 22px; align-items: flex-start; margin: 12px 0; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 14px 16px 10px; box-shadow: 0 8px 18px rgba(20, 10, 28, 0.35); }
+.postcard { position: relative; display: flex; gap: 22px; align-items: flex-start; margin: 12px 0; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 14px 16px 10px; box-shadow: var(--shadow-paper); }
 .stampWrap { position: relative; flex-shrink: 0; }
 .stamp {
   display: block; width: 64px; height: 64px; padding: 4px; background: #fff;

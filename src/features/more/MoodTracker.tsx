@@ -8,7 +8,7 @@ import { logsInPeriod, moodPeriod } from '../../lib/moodLogs'
 import styles from './MoodTracker.module.css'
 
 const MOOD_EMOJIS = ['😭', '😢', '😔', '😕', '😐', '🙂', '😊', '😄', '🥰', '😆', '🤩']
-const COLOR_A = '#E8959C'
+const COLOR_A = '#EE6F8A'
 const COLOR_B = '#D9A87E'
 const AXIS_TICK = { fill: 'currentColor', opacity: 0.6, fontSize: 11 }
 

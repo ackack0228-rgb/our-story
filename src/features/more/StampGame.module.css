@@ -6,8 +6,9 @@
 .best span { font-size: 0.6875rem; font-weight: 700; opacity: 0.65; }
 .best b { font-family: var(--serif); font-size: 1.125rem; color: var(--gold); }
 .right { align-items: flex-end; }
-/* Fits the phone height too, so a game never needs scrolling: the board narrows on short screens. */
-.stage { position: relative; width: min(100%, max(180px, calc((100dvh - 330px) * 320 / 440))); margin: 0 auto; border-radius: 12px; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+/* Fits the phone height too, so a game never needs scrolling: the board narrows on short screens.
+   The board stays a night sky in the light app, so the text drawn over it keeps light colours. */
+.stage { --cream: #FBF1EA; --gold: #D9A87E; color: var(--cream); position: relative; width: min(100%, max(180px, calc((100dvh - 330px) * 320 / 440))); margin: 0 auto; border-radius: 12px; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
 .canvas { display: block; width: 100%; aspect-ratio: 320 / 440; }
 .score { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-family: var(--serif); font-size: 2.75rem; font-weight: 700; color: var(--cream); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); pointer-events: none; }
 /* Sits in the upper part of the board so the stack stays in view below it. */

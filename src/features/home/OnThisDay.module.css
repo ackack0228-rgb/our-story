@@ -1,13 +1,10 @@
-.wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-.card {
-  background: linear-gradient(135deg, var(--night-softer), var(--night-soft));
-  border: 1px solid var(--line); border-radius: 18px; padding: 18px;
-}
-.eyebrow { font-size: 0.7188rem; color: var(--coral); font-weight: 700; }
-.name { font-size: 1rem; margin-top: 6px; font-family: var(--display); line-height: 1.4; }
+.wrap { display: flex; flex-direction: column; gap: 12px; }
+.card { border-radius: 26px; padding: 18px; background: linear-gradient(160deg, #CFE6F7, #A9C8EE); color: #1E3A5C; box-shadow: var(--shadow-tile); }
+.eyebrow { font-size: 0.75rem; font-weight: 700; color: #2E5C8F; }
+.name { font-size: 1rem; font-weight: 700; margin-top: 6px; line-height: 1.4; }
 .photo {
-  display: block; width: 100%; border-radius: 12px; max-height: 220px;
-  object-fit: cover; margin-top: 10px;
+  display: block; width: 100%; border-radius: 16px; max-height: 220px;
+  object-fit: cover; margin-top: 12px; border: 3px solid rgba(255, 255, 255, 0.7);
 }
 .diary {
   margin: 8px 0 0; font-size: 0.875rem; opacity: 0.85; line-height: 1.45;

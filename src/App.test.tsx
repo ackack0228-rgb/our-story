@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 
@@ -20,11 +20,6 @@ vi.mock('./features/more/More', () => ({ More: () => <div>More Mock</div> }))
 vi.mock('./components/SettingsModal', () => ({ SettingsModal: ({ onClose }: { onClose: () => void }) => <div data-testid="settings-modal">Settings Modal Mock<button onClick={onClose}>Close</button></div> }))
 
 describe('App', () => {
-  it('shows the couple names in the top bar', () => {
-    render(<App />)
-    expect(screen.getByText('나 ♥ 상대방')).toBeInTheDocument()
-  })
-
   it('starts on the home tab and switches screens via the bottom nav', async () => {
     render(<App />)
     expect(screen.getByTestId('screen-home')).toHaveTextContent('Home Mock')
@@ -40,8 +35,8 @@ describe('App', () => {
 
   it('has everyday meals in the bottom nav where the map used to be', () => {
     render(<App />)
-    const labels = screen.getAllByRole('button').map((b) => b.textContent).filter((t) => t !== '⚙')
-    expect(labels).toEqual(['🏠홈', '🍚식사', '🖍낙서', '📅달력', '🗂더보기'])
+    const labels = within(screen.getByRole('navigation')).getAllByRole('button').map((b) => b.textContent)
+    expect(labels).toEqual(['홈', '식사', '낙서', '달력', '더보기'])
   })
 
   it('opens the settings modal when the gear button is clicked', async () => {

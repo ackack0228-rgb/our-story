@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  dateSpan, dayLabel, eventEnd, whenLabel, eventsOn, eventTime, isCalendarEvent, monthGrid, ownerLabel, dayPreview, shiftMonth, upcomingEvents,
+  dateSpan, dayLabel, eventEnd, eventsOn, eventTime, isCalendarEvent, monthGrid, ownerLabel, dayPreview, shiftMonth,
   type CalendarEvent,
 } from './events'
 
@@ -84,27 +84,6 @@ describe('eventsOn', () => {
   })
 })
 
-describe('upcomingEvents', () => {
-  const today = '2026-10-06'
-  it('includes today, drops the past, and sorts by date then time', () => {
-    const events = [
-      ev({ id: 'next', date: '2026-10-12', time: '19:00' }),
-      ev({ id: 'past', date: '2026-10-05' }),
-      ev({ id: 'todayAllDay', date: today }),
-      ev({ id: 'todayEarly', date: today, time: '00:10' }),
-      ev({ id: 'newYear', date: '2027-01-01' }),
-    ]
-    expect(upcomingEvents(events, today, 10).map((e) => e.id)).toEqual(['todayEarly', 'todayAllDay', 'next', 'newYear'])
-  })
-  it('stops at the limit', () => {
-    const events = ['2026-10-09', '2026-10-07', '2026-10-08', '2026-10-10'].map((date) => ev({ id: date, date }))
-    expect(upcomingEvents(events, today, 3).map((e) => e.id)).toEqual(['2026-10-07', '2026-10-08', '2026-10-09'])
-  })
-  it('is empty when nothing is ahead', () => {
-    expect(upcomingEvents([ev({ date: '2026-01-01' })], today, 3)).toEqual([])
-  })
-})
-
 describe('dayPreview', () => {
   const events = [
     ev({ id: 'late', title: '저녁', time: '19:00' }),
@@ -167,26 +146,10 @@ describe('여러 날 일정 (endDate)', () => {
     expect(dayPreview([trip], '2026-11-06', 2).shown.map((e) => e.id)).toEqual(['trip'])
   })
 
-  it('stays upcoming until its last day', () => {
-    expect(upcomingEvents([trip], '2026-11-06', 3).map((e) => e.id)).toEqual(['trip'])
-    expect(upcomingEvents([trip], '2026-11-08', 3)).toEqual([])
-  })
-
   it('labels the span, or nothing for a one-day event', () => {
     expect(dateSpan(trip)).toBe('11/4 ~ 11/7 · 4일')
     expect(dateSpan(ev({ date: '2026-12-31', endDate: '2027-01-01' }))).toBe('12/31 ~ 1/1 · 2일')
     expect(dateSpan(ev({ date: '2026-11-04' }))).toBe('')
-  })
-})
-
-describe('whenLabel', () => {
-  const today = '2026-11-05'
-  it('is the day label for a one-day event', () => {
-    expect(whenLabel(ev({ date: today }), today)).toBe('오늘')
-  })
-  it('adds the last day for a multi-day one, and starts from 오늘 once it is under way', () => {
-    expect(whenLabel(ev({ date: '2026-11-06', endDate: '2026-11-08' }), today)).toBe('내일 ~ 11/8')
-    expect(whenLabel(ev({ date: '2026-11-04', endDate: '2026-11-07' }), today)).toBe('오늘 ~ 11/7')
   })
 })
 

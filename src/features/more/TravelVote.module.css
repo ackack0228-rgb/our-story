@@ -8,7 +8,7 @@
 
 /* A boarding pass. The two half-moon notches where the stub tears off are real holes (mask), so the
    page shows through whatever its colour is there; the shadow sits on the wrapper because a mask clips its own. */
-.ticketWrap { margin-bottom: 14px; filter: drop-shadow(0 8px 14px rgba(20, 10, 28, 0.35)); }
+.ticketWrap { margin-bottom: 14px; filter: drop-shadow(0 8px 14px rgba(74, 46, 53, 0.16)); }
 .ticket {
   --stub: 5.75rem;
   position: relative; display: flex; background: var(--paper); color: var(--ink); border-radius: 10px;

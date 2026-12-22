@@ -98,15 +98,6 @@ export function eventsOn(events: CalendarEvent[], date: string): CalendarEvent[]
   return events.filter((e) => e.date <= date && date <= eventEnd(e)).sort(compareInDay)
 }
 
-// Today counts as upcoming for the whole day, even after the event's time has passed. A multi-day
-// event stays until its last day.
-export function upcomingEvents(events: CalendarEvent[], today: string, limit: number): CalendarEvent[] {
-  return events
-    .filter((e) => eventEnd(e) >= today)
-    .sort((a, b) => (a.date === b.date ? compareInDay(a, b) : a.date < b.date ? -1 : 1))
-    .slice(0, limit)
-}
-
 // What a day's cell in the month grid shows: its first few events in the day's order, and how many more there are.
 export function dayPreview(events: CalendarEvent[], date: string, limit: number): { shown: CalendarEvent[]; more: number } {
   const all = eventsOn(events, date)
@@ -126,11 +117,4 @@ export function dayLabel(date: string, today: string): string {
 export function ownerLabel(owner: EventOwner, names: { nameA: string; nameB: string }): string {
   if (owner === 'both') return '우리'
   return owner === 'A' ? names.nameA : names.nameB
-}
-
-// When an upcoming event happens: '내일', or '오늘 ~ 11/7' for a trip that is already under way.
-export function whenLabel(e: CalendarEvent, today: string): string {
-  const end = eventEnd(e)
-  const start = dayLabel(e.date < today ? today : e.date, today)
-  return end === e.date ? start : `${start} ~ ${shortDate(end)}`
 }

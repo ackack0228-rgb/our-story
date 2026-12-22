@@ -25,3 +25,10 @@ export function nextMilestone(diff: number): number {
   if (found !== undefined) return found
   return Math.ceil(diff / 100) * 100 + 100
 }
+
+// How far along from the last milestone (or the first day) to the next one, 0–1, for the home bar.
+export function milestoneProgress(diff: number): number {
+  const next = nextMilestone(diff)
+  const prev = Math.max(0, ...KNOWN_MILESTONES.filter((m) => m < next))
+  return Math.min(1, Math.max(0, (diff - prev) / (next - prev)))
+}
