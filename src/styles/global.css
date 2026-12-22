@@ -1,5 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Gowun+Batang:wght@400;700&display=swap');
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+/* Fonts are bundled with the app (npm packages), so no font server sees who opens it. */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource/gowun-batang/400.css';
+@import '@fontsource/gowun-batang/700.css';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
 /* "Bento pastel" palette (2026-12-22): a light page with white tiles, rose and lavender accents.
    Token names are kept from the dark themes before it so components didn't need renaming:
@@ -24,7 +27,7 @@
   /* Korean headings and sentences: one serif for letters and digits alike (Fraunces digits next to Hangul looked pasted in). */
   --serif: 'Gowun Batang', serif;
   /* Only where a number stands alone as the picture — the D-day stamp. */
-  --display: 'Fraunces', 'Gowun Batang', serif;
+  --display: 'Fraunces Variable', 'Gowun Batang', serif;
   /* The page colour, for cut-outs that must match it. */
   --backdrop: #F5F0EC;
 }

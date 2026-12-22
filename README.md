@@ -30,6 +30,10 @@
   사진은 비공개 버킷에 두고 서명 URL로만 보여 줍니다.
 - 알림은 DB insert 트리거 → Edge Function(`notify`) → Web Push(VAPID)로 갑니다.
   함수는 공유 비밀 헤더 없이는 403을 돌려줍니다.
+- 보안 헤더: 빌드할 때 `vite.config.ts`가 `dist/_headers`를 만들어 Cloudflare Pages가 모든 응답에 붙입니다 —
+  CSP(앱 자신과 `.env`의 Supabase 주소만 허용, `frame-ancestors 'none'`), `X-Frame-Options: DENY`, `Permissions-Policy` 등.
+  그래서 `npm run build`에는 `.env`의 `VITE_SUPABASE_URL`이 필요합니다.
+- 글꼴(Pretendard, Fraunces, Gowun Batang)은 npm 패키지로 앱에 같이 묶어서 외부 글꼴 서버에 요청하지 않습니다.
 - 지도 경계: 통계청 통계지리정보서비스(SGIS) 2018년 시군구 경계(공공누리 제1유형)를
   `scripts/build-korea-regions.cjs`로 합치고 단순화해 SVG로 그렸습니다.
 
